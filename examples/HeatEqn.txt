@@ -1,0 +1,34 @@
+╭──────────────────────────────────────────────╮
+│ >_ OpenAI Codex (v0.79.0)                    │
+│                                              │
+│ model:     gpt-5.2 medium   /model to change │
+│ directory: ~/Documents/Dev/DiffSymAgent      │
+╰──────────────────────────────────────────────╯
+
+› $reduce-relie-lie-symmetries Please compute the symmetries of the 1D unforced heat equation U_t = c * U_xx.
+
+Ran REDUCE+ReLie in Docker (lunacamp/reduce-algebra) with
+  diffeqs := {u_t - c*u_xx}$, leadders := {u_t}$, xvar := {t,x}$, uvar := {u}$, jetorder := 2$.
+
+  ReLie output (infinitesimals)
+
+  - symmetries returned one family with an arbitrary function f_1(t,x) constrained by df(f_1,t) - c*df(f_1,x,2) = 0 (i.e. f_t = c
+    f_xx), plus constants k_1..k_6.
+
+  ReLie output (basis generators)
+  ReLie printed generators as 6 triples {xi_t, xi_x, eta_u}:
+
+  - {0, -t/2, u*x/(4*c)}
+  - {0, -1/2, 0}
+  - {-t, -x/2, 0}
+  - {-t^2/2, -t*x/2, u*(2*c*t + x^2)/(8*c)}
+  - {-1, 0, 0}
+  - {0, 0, u/(4*c)}
+
+  Rescaling these to a standard-looking basis gives the usual finite-dimensional symmetries:
+
+  - ∂_t, ∂_x, u∂_u, 2t∂_t + x∂_x, 2ct∂_x - x u∂_u, 4t^2∂_t + 4tx∂_x - (2t + x^2/c)u∂_u
+
+  and the infinite-dimensional superposition symmetry:
+
+  - X_f = f(t,x) ∂_u for any solution f_t = c f_xx.
